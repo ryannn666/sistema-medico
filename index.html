@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doc UML - Sistema Clínica Médica</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #27ae60;
+            --bg: #f4f7f6;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #fff;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary);
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            color: var(--secondary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .uml-box {
+            border: 2px dashed #bdc3c7;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .class-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .uml-class {
+            border: 2px solid var(--primary);
+            width: 220px;
+            background: #fff;
+        }
+
+        .class-header {
+            background: var(--primary);
+            color: white;
+            padding: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .class-content {
+            padding: 10px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .method { font-style: italic; }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Documentação Técnica: Medical System v1.0</h1>
+    <p>Engenharia de Software & LGPD Compliance</p>
+</header>
+
+<nav>
+    <button onclick="show('requisitos')">Ciclo de Vida</button>
+    <button onclick="show('casos')">Casos de Uso</button>
+    <button onclick="show('classes')">Diagrama de Classes</button>
+</nav>
+
+<div class="container" id="content">
+    </div>
+
+<footer>
+    Sistema de Clínica Médica - Trabalho de Fundamentos de Software &copy; 2026
+</footer>
+
+<script>
+    const sections = {
+        requisitos: `
+            <h2>Ciclo de Vida do Software</h2>
+            <p>Seguindo o modelo iterativo, o sistema passa pelas seguintes fases:</p>
+            <ul>
+                <li><strong>Levantamento:</strong> Entrevistas com médicos e recepcionistas para definir fluxos de agendamento.</li>
+                <li><strong>Análise:</strong> Mapeamento de riscos LGPD e requisitos não funcionais (Segurança).</li>
+                <li><strong>Projeto:</strong> Definição da arquitetura em 4 camadas apresentada abaixo.</li>
+                <li><strong>Implementação:</strong> Desenvolvimento em POO para garantir reuso.</li>
+                <li><strong>Testes:</strong> Unitários para lógica de negócio e segurança de dados.</li>
+            </ul>
+        `,
+        casos: `
+            <h2>Diagrama de Casos de Uso (UML)</h2>
+            <div class="uml-box">
+                <p><strong>Atores:</strong> Paciente, Médico, Recepcionista.</p>
+                <hr>
+                <ul>
+                    <li><strong>UC01:</strong> Manter Cadastro de Paciente (CRUD)</li>
+                    <li><strong>UC02:</strong> Agendar Consulta (Recepção)</li>
+                    <li><strong>UC03:</strong> Registrar Prontuário Eletrônico (Médico)</li>
+                    <li><strong>UC04:</strong> Gerenciar Termos de Consentimento (LGPD)</li>
+                    <li><strong>UC05:</strong> Emitir Receituário Digital</li>
+                </ul>
+            </div>
+        `,
+        classes: `
+            <h2>Diagrama de Classes (UML)</h2>
+            <div class="class-diagram">
+                <div class="uml-class">
+                    <div class="class-header">Paciente</div>
+                    <div class="class-content">
+                        - id: int<br>- nome: String<br>- cpf: String<br>- lgpd_consent: bool
+                    </div>
+                    <div class="class-content method">
+                        + validarCPF()<br>+ atualizarDados()
+                    </div>
+                </div>
+
+                <div class="uml-class">
+                    <div class="class-header">Consulta</div>
+                    <div class="class-content">
+                        - dataHora: DateTime<br>- status: Enum<br>- valor: float
+                    </div>
+                    <div class="class-content method">
+                        + agendar()<br>+ cancelar()
+                    </div>
+                </div>
+
+                <div class="uml-class">
+                    <div class="class-header">Prontuario</div>
+                    <div class="class-content">
+                        - diagnostico: Text<br>- prescricao: Text<br>- medico_id: int
+                    </div>
+                    <div class="class-content method">
+                        + assinarDigitalmente()<br>+ criptografar()
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top:20px"><small>* Relação: Paciente (1) --- (*) Consulta (1) --- (1) Prontuário</small></p>
+        `
+    };
+
+    function show(section) {
+        document.getElementById('content').innerHTML = sections[section];
+    }
+
+    // Inicialização
+    show('requisitos');
+</script>
+
+</body>
+</html>
